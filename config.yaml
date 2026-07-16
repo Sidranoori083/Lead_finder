@@ -1,0 +1,43 @@
+# ─────────────────────────────────────────────
+#  Business Outreach Lead Finder — Config File
+#  Edit this file to change your search target.
+#  No API key required. No cost. Ever.
+# ─────────────────────────────────────────────
+
+# REQUIRED: Target region.
+# Use a place name OR lat/lng + radius (not both).
+# Examples:
+#   region: "Manchester, UK"
+#   region: "Brooklyn, New York"
+#   region: "lat=53.48,lng=-2.24,radius=10km"
+region: "Manchester, UK"
+
+# OPTIONAL: Search radius in km (only used with place name input).
+# Default is 10km when using a place name.
+# For lat/lng input, put the radius directly in the region string.
+radius_km: 10
+
+# OPTIONAL: Maximum number of businesses to process.
+# Set to 0 for no limit (fetch all results from OSM).
+limit: 500
+
+# OPTIONAL: Output CSV filename (raw, before cleaning pass).
+# The cleaned final file will be named leads_<region>_cleaned.csv
+output: "leads_manchester.csv"
+
+# OPTIONAL: Override the cleaned output filename.
+output_cleaned: ""
+
+# OPTIONAL: Request timeout in seconds for website reachability checks.
+verify_timeout: 8
+
+# OPTIONAL: Max concurrent workers for website verification.
+verify_workers: 10
+
+# OPTIONAL: Delay (seconds) between batches of businesses during verification.
+api_page_delay: 0.3
+
+# OPTIONAL: Categories to search. Do NOT change this in v1.
+categories:
+  - restaurant
+  - cafe
